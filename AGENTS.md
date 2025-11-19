@@ -5,11 +5,14 @@ It acts as a centralized identity provider. It issues stateful, revocable **Sess
 
 ## Tech Stack
 - **Elixir:** Latest version.
-- **Framework:** Phoenix 1.7+ (API mode, no HTML/assets).
+- **Framework:** Phoenix 1.8+.
+- **UX/UI:** Phoenix LiveView + TailwindCSS + ShadCN (see https://ui.shadcn.com/llms.txt).
 - **Server:** Bandit.
 - **Database:** PostgreSQL + Ecto.
-- **Auth Standards:** PASETO (v4.public), WebAuthn (Passkeys), OAuth2 (Google).
+- **Auth Standards:** PASETO (v4.public), WebAuthn (passkeys, via `wax_`), OAuth2 (Assent).
 - **Docs:** OpenApiSpex.
+- **Rate Limiting:** Hammer (Redis or ETS backend).
+- **Static Analysis:** Credo (strict), Dialyxir.
 
 ## Coding Standards & Style
 1.  **Functional Core:** logic goes into Contexts (`lib/auth_server/context_name.ex`). Controllers should be thin wrappers around Contexts.
@@ -28,6 +31,21 @@ It acts as a centralized identity provider. It issues stateful, revocable **Sess
 2.  **Pluggable Transports:** Login strategies (Password, Google, Passkey) must implement a common Behaviour or pattern.
 3.  **Key Rotation:** The server must be able to rotate signing keys. Keys are loaded from ENV or generated/persisted if missing.
 4.  **Self-Contained:** The app should be runnable via `mix release` (Docker) with only a DB dependency.
+
+## High-Level Architecture
+
+The "Two-Token" Flow
+
+#### The Session Token (Opaque): A high-entropy string (e.g., 32 bytes base64).
+ - Storage: Saved in Postgres (sessions table).
+ - Metadata: User ID, Device Fingerprint, IP, Created At, Expires At.
+ - Lifecycle: Revocable. Long-lived (e.g., 30 days).
+
+#### The Claim Token (PASETO v4.public):
+ - Storage: Nowhere (Stateless).
+ - Content: User ID, Scopes, Permissions, exp (Time to live).
+ - Lifecycle: Short (e.g., 15 minutes). Not revocable (must wait for expiry).
+ - Verification: Public Key verification by consumers.
 
 ## Implementation Roadmap (Checklist)
 
