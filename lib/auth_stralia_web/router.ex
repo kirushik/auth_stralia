@@ -20,10 +20,12 @@ defmodule AuthStraliaWeb.Router do
     get "/", PageController, :home
   end
 
-  # Other scopes may use custom stacks.
-  # scope "/api", AuthStraliaWeb do
-  #   pipe_through :api
-  # end
+  # API routes (ready for Phase 2)
+  scope "/api", AuthStraliaWeb do
+    pipe_through :api
+
+    # API routes will be added in Phase 2
+  end
 
   # Enable LiveDashboard and Swoosh mailbox preview in development
   if Application.compile_env(:auth_stralia, :dev_routes) do

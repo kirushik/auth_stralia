@@ -7,7 +7,7 @@ import Config
 # Run `mix help test` for more information.
 config :auth_stralia, AuthStralia.Repo,
   username: "postgres",
-  password: "postgres",
+  password: "qwerty123",
   hostname: "localhost",
   database: "auth_stralia_test#{System.get_env("MIX_TEST_PARTITION")}",
   pool: Ecto.Adapters.SQL.Sandbox,
@@ -35,3 +35,8 @@ config :phoenix, :plug_init_mode, :runtime
 # Enable helpful, but potentially expensive runtime checks
 config :phoenix_live_view,
   enable_expensive_runtime_checks: true
+
+# Configure Argon2 for faster test execution
+config :argon2_elixir,
+  t_cost: 1,
+  m_cost: 8

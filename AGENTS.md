@@ -50,10 +50,10 @@ The "Two-Token" Flow
 ## Implementation Roadmap (Checklist)
 
 ### Phase 1: Foundation & Accounts
-- [ ] Initialize Phoenix API project (remove html/assets, switch to Bandit).
-- [ ] Setup Ecto + Postgres.
-- [ ] Create `Accounts` context: `User` schema, `Identity` schema (for linking OAuth/Passkeys to Users).
-- [ ] Implement `Argon2` password hashing logic.
+- [x] Initialize Phoenix API project (remove html/assets, switch to Bandit).
+- [x] Setup Ecto + Postgres.
+- [x] Create `Accounts` context: `User` schema, `Identity` schema (for linking OAuth/Passkeys to Users).
+- [x] Implement `Argon2` password hashing logic.
 
 ### Phase 2: Session Management
 - [ ] Create `Sessions` context: `Session` schema (token_hash, user_id, metadata, expires_at).

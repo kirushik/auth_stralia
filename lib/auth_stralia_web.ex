@@ -88,8 +88,8 @@ defmodule AuthStraliaWeb do
       import AuthStraliaWeb.CoreComponents
 
       # Common modules used in templates
-      alias Phoenix.LiveView.JS
       alias AuthStraliaWeb.Layouts
+      alias Phoenix.LiveView.JS
 
       # Routes generation with the ~p sigil
       unquote(verified_routes())

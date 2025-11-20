@@ -3,7 +3,7 @@ import Config
 # Configure your database
 config :auth_stralia, AuthStralia.Repo,
   username: "postgres",
-  password: "postgres",
+  password: "qwerty123",
   hostname: "localhost",
   database: "auth_stralia_dev",
   stacktrace: true,
